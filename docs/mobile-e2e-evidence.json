@@ -1,0 +1,32 @@
+{
+  "platform": "expo-web (mobil istemci kodu)",
+  "messageRequests": 3,
+  "requestBodies": [
+    {
+      "sender": "alice",
+      "recipientUserId": "0ad1a53d-8bea-4b3e-8dee-fde18b08a67a",
+      "clientMessageId": "c7b97bfc-0739-4e53-b701-8970ea9952b9",
+      "ciphertextLength": 2736,
+      "ciphertextPrefix": "RAgAEiEFEGtZBTrMJcoZ4Bx9ut5Wl9JMVI/Mtwzw",
+      "containsPlaintext": false
+    },
+    {
+      "sender": "bob",
+      "recipientUserId": "a8c314f7-09b6-4327-8276-799f8bef8e97",
+      "clientMessageId": "0aa0477e-487e-47e4-bac3-cdd1b776616a",
+      "ciphertextLength": 424,
+      "ciphertextPrefix": "RAohBQ18WhbXI/AKUkgbTlfxcW4hJeKL5npmo+xJ",
+      "containsPlaintext": false
+    },
+    {
+      "sender": "alice",
+      "recipientUserId": "0ad1a53d-8bea-4b3e-8dee-fde18b08a67a",
+      "clientMessageId": "e257f6aa-c274-41ad-b7b2-4876423cf538",
+      "ciphertextLength": 468,
+      "ciphertextPrefix": "RAohBSfLp3rJY5/Gsmcy3oIpD2jcXdvhEq48hO2T",
+      "containsPlaintext": false
+    }
+  ],
+  "accountDeleted": true,
+  "consoleErrors": []
+}

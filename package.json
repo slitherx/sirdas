@@ -1,0 +1,40 @@
+{
+  "name": "sirdas",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Sirdas - uçtan uca şifreli, web ve mobil istemcili mesajlaşma uygulaması (çalışma adı)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run build:packages && concurrently -n server,web -c cyan,magenta \"npm run dev -w @sirdas/server\" \"npm run dev -w @sirdas/web\"",
+    "dev:server": "npm run dev -w @sirdas/server",
+    "dev:web": "npm run dev -w @sirdas/web",
+    "build:packages": "npm run build -w @sirdas/shared && npm run build -w @sirdas/e2ee && npm run build -w @sirdas/client-core",
+    "build:server": "npm run build -w @sirdas/server",
+    "build:web": "npm run build -w @sirdas/web",
+    "build:mobile:web": "npm run export:web -w @sirdas/mobile",
+    "build": "npm run build:packages && npm run build:server && npm run build:web && npm run build:mobile:web",
+    "typecheck": "npm run typecheck -w @sirdas/shared && npm run typecheck -w @sirdas/e2ee && npm run typecheck -w @sirdas/client-core && npm run typecheck -w @sirdas/server && npm run typecheck -w @sirdas/web",
+    "test": "npm run build:packages && npm run test -w @sirdas/server",
+    "test:e2e": "node e2e/browser-test.mjs",
+    "test:e2e:mobile": "node e2e/mobile-web-test.mjs",
+    "test:e2e:reset": "node e2e/password-reset-test.mjs",
+    "test:e2e:verify": "node e2e/email-verification-test.mjs",
+    "test:e2e:multi": "node e2e/multi-device-test.mjs",
+    "test:e2e:security": "node e2e/security-number-test.mjs",
+    "test:e2e:media": "node e2e/attachments-test.mjs",
+    "test:e2e:export": "node e2e/data-export-test.mjs",
+    "preview:mobile:web": "node e2e/serve-static.mjs apps/mobile/dist",
+    "start:server": "npm run start -w @sirdas/server"
+  },
+  "devDependencies": {
+    "concurrently": "10.1.0",
+    "playwright-core": "1.66.1",
+    "typescript": "7.1.2"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}

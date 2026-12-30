@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-30T10:32:15.531Z",
+  "platform": "web (gerçek Chrome, iki kullanıcı)",
+  "appUrl": "http://127.0.0.1:4173/",
+  "webSecurityHeaders": {
+    "xContentTypeOptions": "nosniff",
+    "xFrameOptions": "DENY",
+    "referrerPolicy": "no-referrer",
+    "cspHasSelf": true,
+    "cspFrameAncestorsNone": true
+  },
+  "apiSecurityHeaders": {
+    "xContentTypeOptions": "nosniff",
+    "xFrameOptions": "DENY",
+    "referrerPolicy": "no-referrer",
+    "cacheControl": "no-store",
+    "cspDefaultNone": true
+  },
+  "export": {
+    "filenamePattern": "sirdas-verilerim-YYYY-MM-DD.json",
+    "formatVersion": 1,
+    "profileEmailMatches": true,
+    "devices": 1,
+    "envelopeMetadata": 1,
+    "receiptEvents": 2,
+    "sessions": 2,
+    "notes": 4,
+    "containsSecretsOrPlaintext": false,
+    "cacheControlOnResponse": "no-store"
+  },
+  "wrongPasswordStatus": 401,
+  "consoleErrors": []
+}

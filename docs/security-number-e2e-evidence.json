@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-12-30T10:33:56.215Z",
+  "platform": "web (gerçek Chrome, iki kullanıcı)",
+  "appUrl": "http://127.0.0.1:4173/",
+  "safetyNumberDigits": 60,
+  "safetyNumbersMatch": true,
+  "emojisMatch": true,
+  "aliceVerified": true,
+  "verificationPersistedAfterReload": true,
+  "bobVerified": false,
+  "identityChangeSimulatedBy": "PUT /api/devices/me/keys ile yeni hesap kimliği",
+  "identityChangeAutoDetectedOnSend": true,
+  "identityChangeBannerShown": true,
+  "safetyNumberChanged": true,
+  "reVerifiedAfterChange": true,
+  "bannerClearedAfterVerification": true,
+  "consoleErrors": []
+}

@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-30T10:34:26.635Z",
+  "platform": "web (gerçek Chrome)",
+  "appUrl": "http://127.0.0.1:4173/",
+  "email": "verify.my9zztg4@sirdas.test",
+  "verificationRequired": true,
+  "verificationPanelShown": true,
+  "sessionBeforeVerification": false,
+  "loginBeforeVerification": {
+    "status": 403,
+    "error": "EMAIL_NOT_VERIFIED"
+  },
+  "verificationEmails": 2,
+  "resendSupersededPreviousLink": true,
+  "verifiedInBrowser": true,
+  "verificationParamCleared": true,
+  "loginAfterVerification": {
+    "status": 200,
+    "emailVerified": true
+  },
+  "consoleErrors": []
+}

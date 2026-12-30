@@ -1,0 +1,32 @@
+{
+  "timestamp": "2026-12-30T10:33:36.828Z",
+  "platform": "web (gerçek Chrome, iki Alice cihazı + bir Bob cihazı)",
+  "appUrl": "http://127.0.0.1:4173/",
+  "aliceEmail": "alice.multi.my9zym02@sirdas.test",
+  "bobEmail": "bob.multi.my9zym02@sirdas.test",
+  "devicesBefore": [
+    {
+      "deviceId": 1,
+      "name": "Web · Chrome",
+      "platform": "web"
+    },
+    {
+      "deviceId": 2,
+      "name": "Web · Chrome",
+      "platform": "web"
+    }
+  ],
+  "currentDeviceId": 1,
+  "secondDeviceLogin": true,
+  "sentCopySyncedToOtherDevice": true,
+  "receivedOnBothDevices": true,
+  "deviceRemovedFromUi": true,
+  "removedDeviceFatalNotice": true,
+  "removedDeviceRefreshStatus": 401,
+  "removedDevicePendingStatus": 409,
+  "removedDeviceError": "DEVICE_REPLACED",
+  "remainingDeviceStillWorks": true,
+  "messageRequests": 9,
+  "plaintextInRequests": false,
+  "consoleErrors": []
+}

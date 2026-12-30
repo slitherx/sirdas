@@ -1,0 +1,36 @@
+{
+  "messageRequests": 3,
+  "requestBodies": [
+    {
+      "sender": "alice",
+      "recipientUserId": "32124395-34df-4dd4-9ad2-2e3ac4789f83",
+      "clientMessageId": "9f65c3df-89a1-4281-a63d-cf8865239e27",
+      "ciphertextLength": 2736,
+      "ciphertextPrefix": "RAgAEiEFNURRAxzEh60wuOXyAnujsatJTvzFluUo",
+      "containsPlaintext": false
+    },
+    {
+      "sender": "bob",
+      "recipientUserId": "0677fa18-caa3-451a-b775-8477f965da53",
+      "clientMessageId": "3a2fc06c-6bb9-4ca4-b2b6-2a11d16d701e",
+      "ciphertextLength": 424,
+      "ciphertextPrefix": "RAohBYYUX1ow0gtRkkhCT7XEVUnOX/8o1GENBkEG",
+      "containsPlaintext": false
+    },
+    {
+      "sender": "alice",
+      "recipientUserId": "32124395-34df-4dd4-9ad2-2e3ac4789f83",
+      "clientMessageId": "083ef84a-2bec-40ec-8c22-f37215f2351e",
+      "ciphertextLength": 468,
+      "ciphertextPrefix": "RAohBVVqVX0xqaPjIg7tWqaquHvElGQBV+/8acvv",
+      "containsPlaintext": false
+    }
+  ],
+  "indexedDb": [
+    "signal-protocol-storage",
+    "sirdas-local",
+    "sirdas-media"
+  ],
+  "accountDeleted": true,
+  "consoleErrors": []
+}

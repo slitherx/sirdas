@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-30T10:32:53.134Z",
+  "platform": "web (gerçek Chrome, iki kullanıcı)",
+  "appUrl": "http://127.0.0.1:4173/",
+  "image": {
+    "name": "sirdas-gorsel.png",
+    "plaintextBytes": 14018,
+    "uploadedCiphertextBytes": 14034,
+    "naturalWidthAtRecipient": 160,
+    "downloadedMatchesOriginal": true,
+    "captionDelivered": true
+  },
+  "file": {
+    "name": "notlar.txt",
+    "plaintextBytes": 123,
+    "uploadedCiphertextBytes": 139,
+    "downloadedContentMatches": true,
+    "plaintextInUploadRequest": false,
+    "fileNameInUploadRequest": false,
+    "plaintextInMessageRequests": false
+  },
+  "uploadRequests": 2,
+  "messageRequests": 2,
+  "consoleErrors": []
+}

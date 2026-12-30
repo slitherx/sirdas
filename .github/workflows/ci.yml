@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Typecheck, build and server tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run typecheck
+      - run: npm run build
+      - run: npm test
+
+  e2e-web:
+    name: Browser E2E (web, attachments, data export, headers)
+    runs-on: ubuntu-latest
+    env:
+      PORT: '4000'
+      HOST: '127.0.0.1'
+      JWT_SECRET: 'ci-only-jwt-secret-0123456789abcdefghijklmnop'
+      WEB_ORIGIN: 'http://127.0.0.1:4173,http://localhost:4173'
+      SIRDAS_DB: 'data/ci-web.db'
+      EMAIL_DEV_OUTBOX: 'true'
+      APP_PUBLIC_URL: 'http://127.0.0.1:4173'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Start API
+        run: |
+          rm -f data/ci-web.db*
+          node apps/server/dist/src/index.js > api.log 2>&1 &
+          echo $! > api.pid
+      - name: Start web preview
+        run: |
+          npm run preview -w @sirdas/web > web.log 2>&1 &
+          echo $! > web.pid
+      - name: Wait for services
+        run: |
+          for attempt in $(seq 1 45); do
+            if curl -fsS http://127.0.0.1:4000/api/health > /dev/null 2>&1 \
+              && curl -fsS http://127.0.0.1:4173/ > /dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 1
+          done
+          echo 'Services did not become ready in time'
+          cat api.log || true
+          cat web.log || true
+          exit 1
+      - name: Web E2E
+        run: node e2e/browser-test.mjs
+      - name: Encrypted attachment E2E
+        run: node e2e/attachments-test.mjs
+      - name: Data export and security headers E2E
+        run: node e2e/data-export-test.mjs
+      - name: Stop services
+        if: always()
+        run: kill "$(cat api.pid)" "$(cat web.pid)" 2>/dev/null || true
+      - name: Upload diagnostics on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: web-e2e-diagnostics
+          path: |
+            api.log
+            web.log
+            docs/*evidence*.json
+            docs/screenshots/

@@ -1,0 +1,22 @@
+{
+  "expo": {
+    "name": "Sırdaş",
+    "slug": "sirdas",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "scheme": "sirdas",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.sirdas.app"
+    },
+    "android": {
+      "package": "com.sirdas.app",
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "bundler": "metro"
+    },
+    "plugins": ["expo-notifications"]
+  }
+}

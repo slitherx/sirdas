@@ -1,0 +1,32 @@
+{
+  "name": "@sirdas/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "npm run build && node --watch dist/src/index.js",
+    "start": "node dist/src/index.js",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "npm run build && node dist/test/core.test.js && node dist/test/unit.test.js && node dist/test/push.test.js && node dist/test/prekey.test.js && node dist/test/account-delete.test.js && node dist/test/account-export.test.js && node dist/test/password-reset.test.js && node dist/test/email-verification.test.js && node dist/test/device-link.test.js && node dist/test/attachments.test.js && node dist/test/safety-number.test.js && node dist/test/e2ee-flow.test.js"
+  },
+  "dependencies": {
+    "@fastify/cors": "11.4.3",
+    "@fastify/rate-limit": "11.3.1",
+    "@sirdas/shared": "0.1.0",
+    "fastify": "5.12.10",
+    "jose": "6.3.1",
+    "nodemailer": "11.4.1",
+    "ws": "8.23.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@open-e2ee/signal-protocol-sdk": "16.0.0",
+    "@sirdas/client-core": "0.1.0",
+    "@sirdas/e2ee": "0.1.0",
+    "@types/node": "26.6.12",
+    "@types/nodemailer": "8.0.2",
+    "@types/ws": "8.18.2",
+    "typescript": "7.1.2"
+  }
+}
